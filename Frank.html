@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEPARTMENT OF NUTRITION AND DIETETION</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="frank.css">
+</head>
+<body>
+    <!-- Login Page -->
+ <!-- Login Page -->
+    <div id="login-page" class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>DEPARTMENT ACADEMIC REPOSITORY</h1>
+            </div>
+            
+            <div class="login-tabs">
+                <button class="login-tab active" data-tab="student-login">Student Login</button>
+                <button class="login-tab" data-tab="admin-login">Admin Login</button>
+            </div>
+            
+            <!-- Student Login Form -->
+            <form id="student-login-form" class="login-form active">
+                <div class="form-group">
+                    <label for="student-id">Student ID</label>
+                    <input type="text" id="student-id" class="form-control" placeholder="Enter your student ID" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="student-password">Password</label>
+                    <input type="password" id="student-password" class="form-control" placeholder="Enter your password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-student" id="student-login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Student Login
+                </button>
+                
+                <div class="login-footer">
+                    <p>Don't have an account? <a href="#" id="show-student-signup">Contact Department</a></p>
+                </div>
+            </form>
+            
+            <!-- Student Signup Form (Hidden - Backend will handle registration) -->
+            <form id="student-signup-form" class="login-form" style="display: none;">
+                <div class="error-message">
+                    <p>Student registration is handled by the department administration.</p>
+                    <p>Please contact the department office to create your account.</p>
+                </div>
+                
+                <div class="login-footer">
+                    <p>Already have an account? <a href="#" id="show-student-login">Login here</a></p>
+                </div>
+            </form>
+            
+            <!-- Admin Login Form -->
+            <form id="admin-login-form" class="login-form">
+                <div class="form-group">
+                    <label for="admin-username">Admin Username</label>
+                    <input type="text" id="admin-username" class="form-control" placeholder="Enter admin username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="admin-password">Admin Password</label>
+                    <input type="password" id="admin-password" class="form-control" placeholder="Enter admin password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="admin-login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Admin Login
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container">
+        <!-- Header -->
+        <header>
+            <div class="container header-content">
+                <div class="logo" id="home-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>Department Academic Repository</h1>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div>
+                        <h3 id="user-name">Loading...</h3>
+                        <p id="user-role">User</p>
+                    </div>
+                    <button class="logout-btn" id="logout-btn" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Student Navigation -->
+        <nav id="student-nav">
+            <div class="container">
+                <ul class="nav-links student-nav">
+                    <li><a href="#" id="nav-student-dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Student Dashboard</a></li>
+                    <li><a href="#" id="nav-student-materials"><i class="fas fa-download"></i> Download Materials</a></li>
+                    <li><a href="#" id="nav-student-favorites"><i class="fas fa-heart"></i> Favorites</a></li>
+                    <li><a href="#" id="nav-student-help"><i class="fas fa-question-circle"></i> Help</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Admin Navigation (Hidden by default) -->
+        <nav id="admin-nav" style="display: none;">
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="#" id="nav-dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="#" id="nav-upload"><i class="fas fa-cloud-upload-alt"></i> Upload Materials</a></li>
+                    <li><a href="#" id="nav-materials"><i class="fas fa-folder-open"></i> View Materials</a></li>
+                    <li><a href="#" id="nav-manage"><i class="fas fa-cog"></i> Manage</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="container">
+            <!-- Loading State -->
+            <div id="loading-state" class="loading" style="display: none;">
+                <i class="fas fa-spinner"></i>
+                <p>Loading...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-state" class="error-message" style="display: none;">
+                <p id="error-message-text"></p>
+                <button class="btn btn-primary" onclick="location.reload()">Retry</button>
+            </div>
+
+            <!-- Student Dashboard Page -->
+            <section id="student-dashboard-page" class="page">
+                <div class="welcome-message">
+                    <h2 id="welcome-student-name">Welcome, Student!</h2>
+                    <p>Access all your academic materials in one place. Download past questions, lecture notes, and slides for your courses.</p>
+                </div>
+                
+                <div class="quick-stats" id="student-stats">
+                    <div class="loading">
+                        <i class="fas fa-spinner"></i>
+                        <p>Loading statistics...</p>
+                    </div>
+                </div>
+                
+                <div class="recent-uploads">
+                    <h2>Recommended Materials for You</h2>
+                    <div id="student-recommended-materials">
+                        <div class="loading">
+                            <i class="fas fa-spinner"></i>
+                            <p>Loading recommendations...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student Download Materials Page -->
+            <section id="student-materials-page" class="page">
+                <h2>Download Academic Materials</h2>
+                
+                <div class="download-stats" id="student-download-stats">
+                    <div class="loading">
+                        <i class="fas fa-spinner"></i>
+                        <p>Loading statistics...</p>
+                    </div>
+                </div>
+                
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="student-filter-type">Material Type</label>
+                        <select id="student-filter-type" class="form-control">
+                            <option value="all">All Types</option>
+                            <option value="past-question">Past Questions</option>
+                            <option value="lecture-note">Lecture Notes</option>
+                            <option value="slide">Slides</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="student-filter-level">Level</label>
+                        <select id="student-filter-level" class="form-control">
+                            <option value="all">All Levels</option>
+                            <option value="100">100 Level</option>
+                            <option value="200">200 Level</option>
+                            <option value="300">300 Level</option>
+                            <option value="400">400 Level</option>
+                            <option value="500">500 Level</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="student-filter-semester">Semester</label>
+                        <select id="student-filter-semester" class="form-control">
+                            <option value="all">All Semesters</option>
+                            <option value="1">First Semester</option>
+                            <option value="2">Second Semester</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="student-search">Search Materials</label>
+                        <input type="text" id="student-search" class="form-control" placeholder="Search by course code or title...">
+                    </div>
+                </div>
+                
+                <div class="materials-grid" id="student-materials-container">
+                    <div class="loading">
+                        <i class="fas fa-spinner"></i>
+                        <p>Loading materials...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student Favorites Page -->
+            <section id="student-favorites-page" class="page">
+                <div class="upload-form-container">
+                    <h2 class="form-title">Your Favorite Materials</h2>
+                    <div id="favorites-container">
+                        <div class="loading">
+                            <i class="fas fa-spinner"></i>
+                            <p>Loading favorites...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student Help Page -->
+            <section id="student-help-page" class="page">
+                <div class="upload-form-container">
+                    <h2 class="form-title">Student Help & Guidelines</h2>
+                    
+                    <div class="form-group">
+                        <h3><i class="fas fa-question-circle"></i> How to Download Materials</h3>
+                        <p>1. Go to the "Download Materials" page</p>
+                        <p>2. Filter materials by level, semester, or type</p>
+                        <p>3. Click the "Download" button on any material</p>
+                        <p>4. The file will be saved to your device</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <h3><i class="fas fa-star"></i> How to Favorite Materials</h3>
+                        <p>Click the heart icon on any material to add it to your favorites for quick access later.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Usage Guidelines</h3>
+                        <p>• Materials are for educational purposes only</p>
+                        <p>• Do not redistribute materials without permission</p>
+                        <p>• Report any issues with materials to the department</p>
+                        <p>• Ensure you have the right software to open files (PDF reader, etc.)</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <h3><i class="fas fa-envelope"></i> Need Help?</h3>
+                        <p>Contact the department at: <strong>academic-support@department.edu</strong></p>
+                        <p>Or visit the department office during working hours.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Dashboard Page -->
+            <section id="dashboard-page" class="page">
+                <div class="dashboard-header">
+                    <h2>Admin Dashboard</h2>
+                    <button class="btn btn-primary" id="quick-upload-btn">
+                        <i class="fas fa-plus"></i> Quick Upload
+                    </button>
+                </div>
+                
+                <div class="stats-container" id="admin-stats">
+                    <div class="loading">
+                        <i class="fas fa-spinner"></i>
+                        <p>Loading statistics...</p>
+                    </div>
+                </div>
+                
+                <div class="recent-uploads">
+                    <h2>Recently Uploaded Materials</h2>
+                    <div id="recent-materials">
+                        <div class="loading">
+                            <i class="fas fa-spinner"></i>
+                            <p>Loading recent materials...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Upload Materials Page -->
+            <section id="upload-page" class="page">
+                <div class="upload-form-container">
+                    <h2 class="form-title">Upload Academic Material</h2>
+                    <div id="upload-error" class="error-message" style="display: none;"></div>
+                    <div id="upload-success" class="success-message" style="display: none;"></div>
+                    <form id="upload-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="material-type">Material Type</label>
+                                <select id="material-type" class="form-control" required>
+                                    <option value="">Select Type</option>
+                                    <option value="past-question">Past Question</option>
+                                    <option value="lecture-note">Lecture Note</option>
+                                    <option value="slide">Slide</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="course-code">Course Code</label>
+                                <input type="text" id="course-code" class="form-control" placeholder="e.g. CSC 101" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="course-title">Course Title</label>
+                            <input type="text" id="course-title" class="form-control" placeholder="e.g. Introduction to Computer Science" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="level">Level</label>
+                                <select id="level" class="form-control" required>
+                                    <option value="">Select Level</option>
+                                    <option value="100">100 Level</option>
+                                    <option value="200">200 Level</option>
+                                    <option value="300">300 Level</option>
+                                    <option value="400">400 Level</option>
+                                    <option value="500">500 Level</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="semester">Semester</label>
+                                <select id="semester" class="form-control" required>
+                                    <option value="">Select Semester</option>
+                                    <option value="1">First Semester</option>
+                                    <option value="2">Second Semester</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="academic-year">Academic Year</label>
+                            <input type="text" id="academic-year" class="form-control" placeholder="e.g. 2022/2023" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lecturer">Lecturer (Optional)</label>
+                            <input type="text" id="lecturer" class="form-control" placeholder="e.g. Dr. John Doe">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Upload File</label>
+                            <div class="file-upload-area" id="file-upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload or drag and drop</p>
+                                <p>PDF, DOC, PPT, JPEG, PNG (Max: 10MB)</p>
+                                <div id="file-name"></div>
+                            </div>
+                            <input type="file" id="file-input" hidden accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description">Description (Optional)</label>
+                            <textarea id="description" class="form-control" rows="4" placeholder="Brief description of the material..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success" id="upload-submit-btn" style="width: 100%;">
+                            <i class="fas fa-upload"></i> Upload Material
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Admin View Materials Page -->
+            <section id="materials-page" class="page">
+                <h2>Academic Materials (Admin View)</h2>
+                
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="filter-type">Material Type</label>
+                        <select id="filter-type" class="form-control">
+                            <option value="all">All Types</option>
+                            <option value="past-question">Past Questions</option>
+                            <option value="lecture-note">Lecture Notes</option>
+                            <option value="slide">Slides</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filter-level">Level</label>
+                        <select id="filter-level" class="form-control">
+                            <option value="all">All Levels</option>
+                            <option value="100">100 Level</option>
+                            <option value="200">200 Level</option>
+                            <option value="300">300 Level</option>
+                            <option value="400">400 Level</option>
+                            <option value="500">500 Level</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filter-semester">Semester</label>
+                        <select id="filter-semester" class="form-control">
+                            <option value="all">All Semesters</option>
+                            <option value="1">First Semester</option>
+                            <option value="2">Second Semester</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="search">Search</label>
+                        <input type="text" id="search" class="form-control" placeholder="Search by course code or title...">
+                    </div>
+                </div>
+                
+                <div class="materials-grid" id="materials-container">
+                    <div class="loading">
+                        <i class="fas fa-spinner"></i>
+                        <p>Loading materials...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin Manage Page -->
+            <section id="manage-page" class="page">
+                <div class="upload-form-container">
+                    <h2 class="form-title">System Management</h2>
+                    
+                    <div class="form-group">
+                        <h3>System Information</h3>
+                        <p>All management functions are handled through the backend administration panel.</p>
+                        <p>Please use the backend interface for:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>User management</li>
+                            <li>System configuration</li>
+                            <li>Database operations</li>
+                            <li>Backup and restore</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="form-group">
+                        <h3>Registered Students</h3>
+                        <p id="registered-students-count">Loading student count...</p>
+                        <button class="btn btn-student" id="view-students-btn" disabled>
+                            <i class="fas fa-users"></i> View Students (Backend Only)
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container footer-content">
+                <p>&copy; <span id="current-year"></span> Department Academic Repository System. All rights reserved.</p>
+                <p id="footer-role">Secure academic materials repository. All data is securely stored on our servers.</p>
+                <div>
+                    <i class="fas fa-envelope"></i> contact@department.edu
+                    <i class="fas fa-phone" style="margin-left: 20px;"></i> +1 (234) 567-8900
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Operation Successful!</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <p id="modal-message">Your request has been processed successfully.</p>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-primary close-modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div class="modal" id="download-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Download Material</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <p id="download-message">Preparing your download...</p>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-student" id="start-download-btn">
+                    <i class="fas fa-download"></i> Start Download
+                </button>
+                <button class="btn btn-outline close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+<script src="frank.js"></script>
+  
+       
+</body>
+</html>
